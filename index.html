@@ -43,19 +43,20 @@
 
 <div class="container">
 
-    <h2>Upload CSV</h2>
+    <h2>Upload data files</h2>
+    <p>You can mix comma-separated CSV files with tab-separated TSV or IPT .txt files.</p>
 
     <label>Event:&emsp;&emsp;&nbsp;&nbsp;</label>
-    <input type="file" id="event_bd" accept=".csv">
+    <input type="file" id="event_bd" accept=".csv,.tsv,.txt">
     <br>
     <label>Occurrence:</label>
-    <input type="file" id="occurrence_bd" accept=".csv">
+    <input type="file" id="occurrence_bd" accept=".csv,.tsv,.txt">
     <br>
     <label>EMOF:&emsp;&emsp;&nbsp;</label>
-    <input type="file" id="emof_bd" accept=".csv">
+    <input type="file" id="emof_bd" accept=".csv,.tsv,.txt">
     <br>
     <button py-click="load_csv">
-        Load CSV Files
+        Load Files
     </button>
 
     <hr class="section-divider" />
