@@ -1,6 +1,6 @@
 """
-0. Loads three CSV files (`event_bd.csv`, `occurrence_bd.csv`, and `emof_bd.csv`) into pandas
-DataFrames.
+0. Loads Event, Occurrence and EMOF tables from comma-separated (.csv) or tab-separated
+   (.tsv, .txt) files into pandas DataFrames.
 1. Checks for the presence of required columns;
 2. Verifies data completeness by looking for null values in critical fields;
 3. Validates the geographic coordinates (latitude and longitude) to ensure they are within valid
@@ -70,10 +70,17 @@ async def load_csv(event):
 
             # the browser swaps bad characters for "�" instead of raising an error
             if "\ufffd" in content:
-                output.innerHTML += f"<p>❌ Could not read {name}: encoding error. Re-save the file as CSV UTF-8.</p>"
+                output.innerHTML += f"<p>❌ Could not read {name}: encoding error. Re-save the file as UTF-8.</p>"
                 continue
 
-            df = pd.read_csv(StringIO(content), dtype=str, keep_default_na=False, na_values=[""])
+            separator = "\t" if Path(file.name).suffix.lower() in {".tsv", ".txt"} else ","
+            df = pd.read_csv(
+                StringIO(content),
+                sep=separator,
+                dtype=str,
+                keep_default_na=False,
+                na_values=[""],
+            )
             k = name.lower()
             dfs.update({k: df})
             loaded += 1
@@ -102,21 +109,18 @@ async def load_csv(event):
         except pd.errors.ParserError:
             output.innerHTML += (
                 f"<p>❌ Could not read {name}: some rows have more values than there are columns. "
-                "Check for commas inside text that aren't in quotes.</p>"
+                "Use double quotes around text containing commas in CSV files or tabs in TSV and TXT files.</p>"
             )
         except Exception as e:
             print(f"Error loading {name}: {e}")
 
 
-    status.innerText = (
-        f"{loaded} CSV file(s) loaded successfully. Processing checks..."
-    )
-
-
+    status.innerText = f"{loaded} file(s) loaded successfully."
     if loaded == 3:
+        status.innerText += " Processing checks..."
         execute_checks()
     else:
-        status.innerText += " Please upload all three CSV files."
+        status.innerText += " Please upload all three files."
 
 # -------- required_event_columns --------
 

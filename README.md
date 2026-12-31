@@ -6,7 +6,9 @@ A tool to quickly check the compliance of data files to the Darwin Core standard
 
 ## Step-by-Step
 
-1. Loads three CSV files (`event_bd.csv`, `occurrence_bd.csv`, and `emof_bd.csv`) into pandas DataFrames. This could be a drop down picker.
+1. Choose one UTF-8 file each for Event, Occurrence and EMOF, then select **Load Files**.
+   The checker reads `.csv` files as comma-separated and `.tsv` or `.txt` files as tab-separated.
+   You can mix formats and use tab-separated IPT exports directly without renaming them.
 1. It then attempts to merge these DataFrames.
    1. First, `df_event` is merged with `df_occurrence` on the `eventID` column, with a validation to ensure it's a one-to-many relationship. The event file should have a unique list of `eventID` which match to `eventID` in the occurrence file.
    1. Next, the resulting DataFrame (`df_event_occur`) is merged with `df_emof` on `occurrenceID`, again with a one-to-many validation. The event and occurrence data files should have unique `occurrenceID` values which map to the `occurrenceID` in the emof file.
